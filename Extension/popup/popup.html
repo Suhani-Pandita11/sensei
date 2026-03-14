@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeSensei Sync</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 360px;
+      min-height: 480px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #a8d5ba 0%, #c8e6c9 100%);
+      color: #2d5016;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid rgba(85, 107, 47, 0.2);
+    }
+
+    .logo {
+      width: 128px;
+      height: 128px;
+      background: linear-gradient(135deg, #6b8e23, #556b2f);
+      border-radius: 16px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 4px 12px rgba(85, 107, 47, 0.25);
+    }
+
+    h1 {
+      font-size: 22px;
+      color: #556b2f;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #6b8e23;
+      opacity: 0.9;
+    }
+
+    .status-card {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(85, 107, 47, 0.1);
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .status-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .status-label {
+      font-size: 13px;
+      color: #6b8e23;
+      font-weight: 500;
+    }
+
+    .status-value {
+      font-size: 14px;
+      color: #2d5016;
+      font-weight: 600;
+    }
+
+    .streak-display {
+      background: linear-gradient(135deg, #6b8e23, #556b2f);
+      color: white;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(85, 107, 47, 0.25);
+    }
+
+    .streak-number {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .streak-label {
+      font-size: 14px;
+      opacity: 0.95;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .auth-section {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(85, 107, 47, 0.1);
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      color: #6b8e23;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #c8e6c9;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s;
+      background: #f1f8f4;
+      color: #2d5016;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #6b8e23;
+      background: white;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6b8e23, #556b2f);
+      color: white;
+      box-shadow: 0 4px 12px rgba(85, 107, 47, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(85, 107, 47, 0.35);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: #c8e6c9;
+      color: #556b2f;
+      margin-top: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: #b2d4ba;
+    }
+
+    .platform-status {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .platform-badge {
+      flex: 1;
+      background: white;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(85, 107, 47, 0.1);
+    }
+
+    .platform-badge.active {
+      background: linear-gradient(135deg, #a8d5ba, #c8e6c9);
+      border: 2px solid #6b8e23;
+    }
+
+    .platform-name {
+      font-size: 12px;
+      color: #6b8e23;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .platform-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cbd5e0;
+      margin: 0 auto;
+    }
+
+    .platform-badge.active .platform-status-dot {
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+    }
+
+    .message {
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .message.success {
+      background: #d1f4e0;
+      color: #1e7e34;
+      border: 1px solid #10b981;
+    }
+
+    .message.error {
+      background: #fce8e6;
+      color: #c53030;
+      border: 1px solid #ef4444;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #6b8e23;
+      margin-top: 16px;
+      opacity: 0.7;
+    }
+
+    .loading {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-left: 8px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .sync-history {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(85, 107, 47, 0.1);
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .sync-history h3 {
+      font-size: 14px;
+      color: #556b2f;
+      margin-bottom: 12px;
+    }
+
+    .sync-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #e8f5e9;
+      font-size: 12px;
+    }
+
+    .sync-item:last-child {
+      border-bottom: none;
+    }
+
+    .sync-item-title {
+      color: #2d5016;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .sync-item-meta {
+      color: #6b8e23;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo"> <img src= "../icons/icon128.png"></div>
+      
+      <p class="subtitle">Auto-sync your coding progress</p>
+    </div>
+
+    <div id="messageBox" class="message hidden"></div>
+
+    <!-- Logged Out View -->
+    <div id="authView" class="hidden">
+      <div class="auth-section">
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="your@email.com">
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password">
+        </div>
+        <button class="btn btn-primary" id="loginBtn">
+          Login to CodeSensei
+        </button>
+      </div>
+    </div>
+
+    <!-- Logged In View -->
+    <div id="dashboardView" class="hidden">
+      <div class="streak-display">
+        <div class="streak-number" id="streakCount">0</div>
+        <div class="streak-label">Day Streak 🔥</div>
+      </div>
+
+      <div class="platform-status">
+        <div class="platform-badge" id="leetcodeBadge">
+          <div class="platform-name">LeetCode</div>
+          <div class="platform-status-dot"></div>
+        </div>
+        <div class="platform-badge" id="gfgBadge">
+          <div class="platform-name">GeeksforGeeks</div>
+          <div class="platform-status-dot"></div>
+        </div>
+      </div>
+
+      <div class="status-card">
+        <div class="status-row">
+          <span class="status-label">XP Points</span>
+          <span class="status-value" id="xpCount">0</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Problems Solved Today</span>
+          <span class="status-value" id="todayCount">0</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Total Problems</span>
+          <span class="status-value" id="totalCount">0</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Status</span>
+          <span class="status-value" id="syncStatus">Connected</span>
+        </div>
+      </div>
+
+      <div class="sync-history">
+        <h3>Recent Syncs</h3>
+        <div id="syncHistoryList">
+          <p style="text-align: center; color: #6b8e23; font-size: 12px;">No submissions yet</p>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary" id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="footer">
+      CodeSensei v1.0 • Keep grinding! 💪
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
